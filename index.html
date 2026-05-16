@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babi's Website</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-image: linear-gradient(rgba(89, 81, 131, 0.6), rgba(78, 96, 146, 0.6)), url("house1.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        form {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            width: 70%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 40px;
+            border: 1px solid lightgray;
+            border-radius: 20px;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        input {
+            background-color: transparent;
+            padding: 12px;
+            outline: none;
+            color: white;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid lightgray;
+        }
+
+        input:focus {
+            border: 2px solid black;
+        }
+
+        button {
+            background: black;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            width: 100%;
+            color: white;
+            cursor: pointer;
+        }
+
+        p {
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: lightblue;
+        }
+
+        ::placeholder {
+            color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sign In Page -->
+    <div id="form-p" class="page active">
+        <form>
+            <h1>SIGN IN</h1>
+
+            <input type="email" placeholder="Enter your Email">
+            <input type="password" placeholder="Enter your Password">
+
+            <button type="button">Sign In</button>
+
+            <p>
+                Don't have an account?
+                <a href="#" onclick="showPage('reg-p')">Sign Up</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="reg-p" class="page">
+        <form>
+            <h1>SIGN UP</h1>
+
+            <input type="text" placeholder="Enter your Name">
+            <input type="email" placeholder="Enter your Email">
+            <input type="password" placeholder="Create Password">
+
+            <button type="button">Sign Up</button>
+
+            <p>
+                Already have an account?
+                <a href="#" onclick="showPage('form-p')">Sign In</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            let pages = document.querySelectorAll(".page");
+
+            pages.forEach(function(page) {
+                page.classList.remove("active");
+            });
+
+            document.getElementById(pageId).classList.add("active");
+        }
+    </script>
+
+</body>
+</html>
